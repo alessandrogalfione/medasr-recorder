@@ -1,0 +1,313 @@
+:root {
+  color-scheme: light dark;
+  --page: #f6f3ee;
+  --card: #ffffff;
+  --ink: #1f2933;
+  --muted: #5d6b78;
+  --line: #d9d3c8;
+  --accent: #0f6b62;
+  --accent-ink: #ffffff;
+  --record: #c2362b;
+  --warning: #9a4a00;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #14181c;
+    --card: #1e242a;
+    --ink: #e8ecef;
+    --muted: #a3afba;
+    --line: #37414a;
+    --accent: #4fc3b5;
+    --accent-ink: #0b1f1d;
+    --record: #ef6a5e;
+    --warning: #f2b266;
+  }
+}
+
+* { box-sizing: border-box; }
+
+/* An element with the hidden attribute stays hidden whatever its display rule. */
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 0.9rem 1rem 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.top-side {
+  display: flex;
+  gap: 1rem;
+  white-space: nowrap;
+}
+
+.top a { color: var(--accent); }
+
+.top-code {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+main {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 0.75rem 1rem 3rem;
+}
+
+.screen {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 1.25rem;
+}
+
+h1 {
+  margin: 0 0 0.75rem;
+  font-size: 1.45rem;
+  line-height: 1.25;
+}
+
+h2 {
+  margin: 1.25rem 0 0.25rem;
+  font-size: 1.05rem;
+}
+
+p { margin: 0 0 0.75rem; }
+
+.hint {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* Buttons */
+
+button {
+  font: inherit;
+  min-height: 3rem;
+  padding: 0.6rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+button.primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+button:focus-visible,
+select:focus-visible,
+input:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+button.link {
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+/* Consent */
+
+.field {
+  display: block;
+  margin: 0.9rem 0;
+}
+
+.field span {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-weight: 600;
+}
+
+select {
+  font: inherit;
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--ink);
+}
+
+.check {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  margin: 1.25rem 0;
+  padding: 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.check input {
+  flex: none;
+  width: 1.4rem;
+  height: 1.4rem;
+  margin: 0.1rem 0 0;
+  accent-color: var(--accent);
+}
+
+#consent-form button { width: 100%; }
+
+/* Recording */
+
+.progress {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-bottom: 1rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+progress {
+  flex: 1;
+  height: 0.5rem;
+  accent-color: var(--accent);
+}
+
+#sentence-text {
+  margin: 0 0 1.25rem;
+  padding: 1rem 1.1rem;
+  border-left: 4px solid var(--accent);
+  border-radius: 0 10px 10px 0;
+  background: var(--page);
+  font-size: 1.4rem;
+  line-height: 1.45;
+}
+
+.take {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.meter {
+  width: 100%;
+  height: 0.4rem;
+  border-radius: 1rem;
+  background: var(--line);
+  overflow: hidden;
+}
+
+#level {
+  width: 0;
+  height: 100%;
+  background: var(--record);
+  transition: width 0.1s linear;
+}
+
+button.record {
+  width: 100%;
+  min-height: 4rem;
+  border: 2px solid var(--record);
+  color: var(--record);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+button.record.recording {
+  background: var(--record);
+  color: var(--card);
+}
+
+button.delete {
+  width: 100%;
+  min-height: 4rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+#status {
+  min-height: 1.5rem;
+  margin: 0;
+  text-align: center;
+}
+
+#status.warning,
+#export-status:not(:empty) {
+  font-weight: 600;
+}
+
+#status.warning { color: var(--warning); }
+
+audio { width: 100%; }
+
+.steps {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.steps button { flex: 1; }
+
+/* Returning the recordings */
+
+.instructions {
+  margin: 0 0 1rem;
+  padding-left: 1.3rem;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.danger {
+  margin-top: 1.5rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.danger summary { cursor: pointer; }
+
+.danger p { margin: 0.6rem 0; }
+
+.danger button {
+  border-color: var(--record);
+  color: var(--record);
+}
+
+/* The volunteer guide */
+
+.guide ul {
+  margin: 0 0 0.75rem;
+  padding-left: 1.3rem;
+}
+
+.guide li { margin-bottom: 0.4rem; }

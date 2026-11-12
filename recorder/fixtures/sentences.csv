@@ -1,0 +1,8 @@
+sentence_id,text,medication_id,name,name_type,mention_start,mention_end,register,speaker
+fixture-furosemide-brand-01,"Dottore, stamattina la nonna non ha preso il Lasix: glielo do adesso?",furosemide,Lasix,brand,45,50,caregiver_call,X01
+fixture-metformina-generic-02,"Sul foglio c'è scritto metformina da 500 milligrammi, una compressa dopo pranzo e una dopo cena.",metformina,metformina,generic,23,33,therapy_plan,X01
+fixture-paracetamolo-brand-03,"La figlia mi ha detto: ""ieri sera aveva la febbre"", quindi ho dato la Tachipirina alle otto.",paracetamolo,Tachipirina,brand,70,81,nurse_handover,X01
+fixture-ramipril-generic-04,"Il ramipril va preso al mattino, prima di colazione, con un bicchiere d'acqua.",ramipril,ramipril,generic,3,11,therapy_plan,X01
+fixture-apixaban-brand-05,"Buongiorno, mio padre ha finito la scatola di Eliquis: può prepararmi la ricetta?",apixaban,Eliquis,brand,46,53,caregiver_call,X02
+fixture-ramipril-brand-06,"Pressione nella norma; il Triatec è stato dato alle nove, come da piano.",ramipril,Triatec,brand,26,33,nurse_handover,X02
+fixture-metformina-brand-07,"Qui dice Glucophage da 850 milligrammi, mezza compressa a colazione.",metformina,Glucophage,brand,9,19,therapy_plan,X02

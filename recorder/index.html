@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Registrazione delle frasi</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <span class="top-title">Registrazione delle frasi</span>
+    <span class="top-side">
+      <a href="guida.html" target="_blank" rel="noopener">Guida</a>
+      <span class="top-code" id="speaker-code" hidden></span>
+    </span>
+  </header>
+
+  <main>
+    <!-- Loading, and anything that stops the page from working. -->
+    <section class="screen" id="screen-message">
+      <h1 id="message-title">Caricamento…</h1>
+      <p id="message-body"></p>
+    </section>
+
+    <section class="screen" id="screen-consent" hidden>
+      <h1 id="consent-title"></h1>
+      <p id="consent-intro"></p>
+      <div id="consent-points"></div>
+
+      <form id="consent-form">
+        <h2>Due informazioni su di te</h2>
+        <label class="field">
+          <span>Genere</span>
+          <select id="gender" required>
+            <option value="">Scegli…</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Dispositivo con cui registri</span>
+          <select id="device" required>
+            <option value="">Scegli…</option>
+          </select>
+        </label>
+        <label class="check">
+          <input type="checkbox" id="consent-check" required>
+          <span id="consent-statement"></span>
+        </label>
+        <button type="submit" class="primary">Accetto e inizio</button>
+      </form>
+    </section>
+
+    <section class="screen" id="screen-record" hidden>
+      <div class="progress">
+        <span id="progress-text"></span>
+        <progress id="progress-bar" value="0" max="1"></progress>
+      </div>
+
+      <p class="hint">Leggi la frase ad alta voce, con calma e con la tua voce normale.</p>
+      <blockquote id="sentence-text" lang="it"></blockquote>
+
+      <div class="take">
+        <div class="meter" aria-hidden="true"><div id="level"></div></div>
+        <button type="button" class="record" id="record-button"></button>
+        <button type="button" class="delete" id="delete-button" hidden>Cancella registrazione</button>
+        <p id="status" role="status"></p>
+        <audio id="playback" controls hidden></audio>
+      </div>
+
+      <nav class="steps">
+        <button type="button" id="previous-button">← Indietro</button>
+        <button type="button" class="primary" id="next-button">Avanti →</button>
+      </nav>
+
+      <p class="hint">
+        Puoi chiudere la pagina quando vuoi: riaprendo lo stesso link, su questo stesso dispositivo
+        e con lo stesso browser, riprendi dalla prima frase non ancora registrata.
+      </p>
+      <p class="hint"><button type="button" class="link" id="export-button">Vai all'invio delle registrazioni</button></p>
+    </section>
+
+    <section class="screen" id="screen-export" hidden>
+      <h1 id="export-title"></h1>
+      <p id="export-summary"></p>
+
+      <ol class="instructions">
+        <li>Scarica il file con le tue registrazioni.</li>
+        <li>Caricalo nella cartella condivisa che ti è stata indicata, senza rinominarlo.</li>
+      </ol>
+      <p id="export-status" role="status"></p>
+      <div class="actions">
+        <button type="button" class="primary" id="download-button">Scarica le registrazioni</button>
+        <button type="button" id="share-button" hidden>Condividi…</button>
+        <button type="button" id="back-button">Torna alle frasi</button>
+      </div>
+
+      <details class="danger">
+        <summary>Cancellare le registrazioni da questo dispositivo</summary>
+        <p>
+          Cancella il consenso e tutte le registrazioni salvate in questo browser. Fallo solo dopo
+          aver caricato il file nella cartella condivisa, oppure se non vuoi più partecipare.
+        </p>
+        <button type="button" id="clear-button">Sì, cancella tutto</button>
+      </details>
+    </section>
+  </main>
+
+  <!-- If the page's code cannot be fetched, say so instead of loading forever. -->
+  <script type="module" src="app.js" onerror="
+    document.getElementById('message-title').textContent = 'Non riesco a caricare la pagina';
+    document.getElementById('message-body').textContent = 'Controlla la connessione a internet e ricarica la pagina.';
+  "></script>
+</body>
+</html>
