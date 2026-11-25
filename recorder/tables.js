@@ -10,6 +10,10 @@ export const SENTENCE_TABLES = {
   fixture: 'fixtures/sentences.csv',
 };
 
+// The sentences a speaker records again in a session of their own, under a
+// retake ID (`S02b`): columns `retake`, `speaker`, `sentence_id`.
+export const RETAKES = '../data/sentences/retakes.csv';
+
 /**
  * Parse CSV text (standard quoting, LF or CRLF line endings) into rows of fields.
  * @param {string} text
@@ -92,11 +96,33 @@ export function parseSentenceTable(csvText) {
 }
 
 /**
- * One speaker's sentences, in table order.
+ * @typedef {{ retake: string, speaker: string, sentenceId: string }} Retake
+ */
+
+/**
+ * Read the retake list.
+ * @param {string} csvText
+ * @returns {Retake[]}
+ */
+export function parseRetakes(csvText) {
+  const [header, ...rows] = parseCsv(csvText);
+  if (!header || header.join(',') !== 'retake,speaker,sentence_id') {
+    throw new Error('The retake list does not have the columns retake, speaker, sentence_id');
+  }
+  return rows.map(([retake, speaker, sentenceId]) => ({ retake, speaker, sentenceId }));
+}
+
+/**
+ * One speaker's sentences, in table order. A retake ID gets the sentences the
+ * retake list gives it, in table order.
  * @param {Sentence[]} table
  * @param {string} speaker
+ * @param {Retake[]} [retakes]
  * @returns {Sentence[]}
  */
-export function sentencesForSpeaker(table, speaker) {
-  return table.filter((sentence) => sentence.speaker === speaker);
+export function sentencesForSpeaker(table, speaker, retakes = []) {
+  const own = table.filter((sentence) => sentence.speaker === speaker);
+  if (own.length > 0) return own;
+  const again = new Set(retakes.filter((row) => row.retake === speaker).map((row) => row.sentenceId));
+  return table.filter((sentence) => again.has(sentence.sentenceId));
 }

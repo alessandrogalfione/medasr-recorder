@@ -1,14 +1,15 @@
 // The Recorder page: consent first, then one sentence at a time.
 //
 // It is opened with a personal link, `?table=<name>&speaker=<anonymous ID>`,
-// and shows that speaker's rows of the table, in table order.
+// and shows that speaker's rows of the table, in table order. A retake ID
+// (`S02b`) gets the sentences the retake list gives it.
 
 import { buildArchive } from './archive.js';
 import { TARGET_SAMPLE_RATE, encodeWav, levels, resample } from './audio.js';
 import { openMicrophone } from './capture.js';
 import { CONSENT_VERSION, DEVICES, GENDERS, consentRecord, consentText } from './consent.js';
 import { openStore } from './store.js';
-import { SENTENCE_TABLES, parseSentenceTable, sentencesForSpeaker } from './tables.js';
+import { RETAKES, SENTENCE_TABLES, parseRetakes, parseSentenceTable, sentencesForSpeaker } from './tables.js';
 
 const MIN_TAKE_SECONDS = 0.5; // shorter is a slip of the finger
 const MAX_TAKE_SECONDS = 60; // a recording left running is stopped and discarded
@@ -79,9 +80,13 @@ async function init() {
     );
   }
   try {
-    const response = await fetch(SENTENCE_TABLES[table], { cache: 'no-cache' });
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    state.sentences = sentencesForSpeaker(parseSentenceTable(await response.text()), speaker);
+    const fetchText = async (/** @type {string} */ url) => {
+      const response = await fetch(url, { cache: 'no-cache' });
+      if (!response.ok) throw new Error(`${url}: HTTP ${response.status}`);
+      return response.text();
+    };
+    const [tableText, retakeText] = await Promise.all([fetchText(SENTENCE_TABLES[table]), fetchText(RETAKES)]);
+    state.sentences = sentencesForSpeaker(parseSentenceTable(tableText), speaker, parseRetakes(retakeText));
   } catch (error) {
     console.error(error);
     return showProblem('Non riesco a caricare le frasi', 'Controlla la connessione a internet e ricarica la pagina.');
